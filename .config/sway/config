@@ -27,6 +27,15 @@ set $menu fuzzel
 output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 
 output * scale 1.5
+### Per-monitor rules — matched by make/model/serial, so they apply on any PC or port.
+### To change a monitor's layout, edit its line. transform: normal | 90 | 180 | 270 | flipped-90 ...
+output "Dell Inc. DELL U2713H C6F0K43G0AVL" resolution 2560x1440 position 0 0 transform normal
+output "Dell Inc. DELL U2412M YPPY06952MMS" resolution 1920x1200 position 2560 0 transform normal
+
+# Laptop panel (eDP-1): placement when open, plus lid rule (off when closed, on when open)
+output eDP-1 position 4480 0
+bindswitch --reload --locked lid:on  output eDP-1 disable
+bindswitch --reload --locked lid:off output eDP-1 enable
 
 # Don't wrap moveing over edges, idempotent
 focus_wrapping no
