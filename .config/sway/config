@@ -258,8 +258,7 @@ bindsym $mod+r mode "resize"
 
 #
 # Status Bar:
-#exec_always --no-startup-id sh -c 'pkill -x waybar; waybar'
-exec --no-startup-id waybar
+exec_always --no-startup-id sh -c 'pkill -x waybar; waybar'
 
 #
 # Read `man 5 sway-bar` for more information about this section.
