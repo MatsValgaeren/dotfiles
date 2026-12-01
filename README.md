@@ -1,6 +1,7 @@
 # General
 
 Dependencies: git, stow
+Window Manager: sway, swaylock, waybar, grim, slurp
 
 1. Clone this repo
 2. `stow -v -t ~ .`

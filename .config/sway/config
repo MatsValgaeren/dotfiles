@@ -253,10 +253,16 @@ bindsym $mod+r mode "resize"
     # Special keys to adjust brightness via brightnessctl
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-    # Special key to take a screenshot with grim
-    bindsym Print exec grim
+  
+    # Printscreens
+    bindsym Print exec mkdir -p "$(xdg-user-dir PICTURES)/screenshots" && grim "$(xdg-user-dir PICTURES)/screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png"
+    bindsym Shift+Print exec mkdir -p "$(xdg-user-dir PICTURES)/screenshots" && grim -g "$(slurp)" "$(xdg-user-dir PICTURES)/screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png"
+    bindsym Ctrl+Print exec grim - | wl-copy
+    bindsym Ctrl+Shift+Print exec grim -g "$(slurp)" - | wl-copy
 
-#
+    # Audio
+    bindsym $mod+Shift+a exec pavucontrol
+
 # Status Bar:
 exec_always --no-startup-id sh -c 'pkill -x waybar; waybar'
 
