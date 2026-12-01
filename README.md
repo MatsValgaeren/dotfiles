@@ -10,20 +10,22 @@ Window Manager: sway, swaylock, waybar, grim, slurp
 
 This is my personal config for nvim.
 
-1. Install nvim Pre-built archive from https://neovim.io/doc/install/
+1. Install nvim Pre-built archive from <https://neovim.io/doc/install/>
 2. clone this repo in `~/.config/`
 
-## Added Plugins:
+## Added Plugins
 
 - knap: writing LaTeX
 - toggleterm: easier switching between terminal
 - claude-code integration
-- LaziGit, requires LazyGit to already be installed (https://docs.rockylinux.org/10/books/nvchad/additional_software/)
+- LaziGit, requires LazyGit to already be installed (<https://docs.rockylinux.org/10/books/nvchad/additional_software/>)
+
   ```
   sudo dnf copr enable atim/lazygit -y
   sudo dnf install lazygit
   ```
-## Configured Hotkeys:
+
+## Configured Hotkeys
 
 Open Claude: CTRL + ,  
 Run Python: SPACE + r + t
