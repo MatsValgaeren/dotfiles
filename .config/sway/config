@@ -98,9 +98,6 @@ bindsym $mod4+Shift+h exec systemctl hibernate
 # Reboot
 bindsym $mod4+Ctrl+r exec systemctl reboot
 
-# Power off
-bindsym $mod4+Shift+p exec systemctl poweroff
-
 #
 # Basics:
 #
