@@ -24,6 +24,17 @@ config.keys = {
         mods = 'ALT|SHIFT',
         action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' },
     },
+    -- Scroll half a page instead of a full page
+    {
+        key = 'PageUp',
+        mods = 'SHIFT',
+        action = wezterm.action.ScrollByPage(-0.5),
+    },
+    {
+        key = 'PageDown',
+        mods = 'SHIFT',
+        action = wezterm.action.ScrollByPage(0.5),
+    },
 }
 
 return config
