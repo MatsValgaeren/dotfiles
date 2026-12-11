@@ -296,4 +296,15 @@ exec_always --no-startup-id sh -c 'pkill -x waybar; waybar'
 #    }
 #}
 
+#
+# Notifications
+#
+
+exec mako
+
+bindsym $mod+n exec makoctl dismiss          # dismiss newest
+bindsym $mod+Shift+n exec makoctl dismiss --all
+bindsym $mod+Ctrl+n exec makoctl invoke      # activate default action
+bindsym $mod+Shift+grave exec makoctl restore  # bring back last dismissed
+
 include /etc/sway/config.d/*
