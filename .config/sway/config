@@ -296,10 +296,19 @@ exec_always --no-startup-id sh -c 'pkill -x waybar; waybar'
 #    }
 #}
 
-#
-# Notifications
-#
+# Annotation Gromit-MPX (Flatpak; runs via Xwayland, so no GDK_BACKEND=wayland override)
+set $gromit flatpak run net.christianbeier.Gromit-MPX
+exec $gromit
+for_window [class="^Gromit-mpx$" title="^Gromit-MPX - "] floating enable
+# Toggle: start Gromit first if it isn't running (e.g. after Mod4+F12)
+bindsym --no-repeat Mod4+F9         exec sh -c 'if pgrep -x gromit-mpx >/dev/null; then $gromit --toggle; else $gromit; fi'
+bindsym --no-repeat Mod4+Shift+F9   exec $gromit --clear       # clear screen
+bindsym --no-repeat Mod4+Ctrl+F9    exec $gromit --visibility  # toggle visibility
+bindsym --no-repeat Mod4+F10        exec $gromit --undo        # undo
+bindsym --no-repeat Mod4+Shift+F10  exec $gromit --redo        # redo
+bindsym --no-repeat Mod4+F12        exec $gromit --quit        # quit
 
+# Notifications (mako)
 exec mako
 
 bindsym $mod+n exec makoctl dismiss          # dismiss newest
