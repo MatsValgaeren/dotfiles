@@ -79,7 +79,7 @@ step_link() {
   say "Linking dotfiles with stow"
   # These folders also hold app state, so they must be real folders with only
   # the tracked files linked inside (otherwise stow links the whole folder).
-  mkdir -p ~/.config ~/.config/vifm ~/.config/btop ~/.config/htop \
+  mkdir -p ~/.config \
            ~/.var/app/net.christianbeier.Gromit-MPX/config
   # Machine-only sway settings (gitignored), included at the end of the sway config.
   [ -e "$DOT/.config/sway/local.conf" ] || printf '# Settings for this machine only (not in git).\n' > "$DOT/.config/sway/local.conf"

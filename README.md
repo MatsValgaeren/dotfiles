@@ -25,7 +25,7 @@ git clone <this repo> ~/dotfiles
 - **Install something new:** add it to `packages/dnf.txt` or `packages/flatpaks.txt`.
 - **Sway stack versions** (sway, wlroots, swaylock, waybar, fuzzel, mako, grim, slurp, wl-clipboard):
   pinned in `scripts/build-sway-stack.sh`. Change a ref and run `./bootstrap.sh build`.
-- **Configs:** sway, waybar, wezterm, nvim, vifm, btop, htop, Gromit-MPX
+- **Configs:** sway, waybar, wezterm, nvim, Gromit-MPX
   (`.var/app/net.christianbeier.Gromit-MPX/config/gromit-mpx.cfg`).
 - **Settings for one machine only:** `~/.config/sway/local.conf` (gitignored, loaded last).
 
@@ -75,3 +75,6 @@ Run Python: SPACE + r + t
 
 A starter template for [LazyVim](https://github.com/LazyVim/LazyVim).
 Refer to the [documentation](https://lazyvim.github.io/installation) to get started.
+
+Only configs that differ from the app's defaults are tracked. Changed a setting in a new app?
+Move its config file into this repo at the same path under `~` and run `./bootstrap.sh link`.
