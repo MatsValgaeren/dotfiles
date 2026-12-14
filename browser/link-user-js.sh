@@ -12,12 +12,23 @@ roots=(
     "$HOME/.librewolf"
     "${XDG_CONFIG_HOME:-$HOME/.config}/librewolf/librewolf"
     "$HOME/.var/app/io.gitlab.librewolf-community/.librewolf"
+    "$HOME/.var/app/io.gitlab.librewolf-community/config/librewolf/librewolf"
+    "$HOME/.var/app/org.mozilla.firefox/.mozilla/firefox"
+    "$HOME/.var/app/org.mozilla.firefox/config/mozilla/firefox"
 )
 
 found=0
 for root in "${roots[@]}"; do
     ini="$root/profiles.ini"
     [[ -f "$ini" ]] || continue
+
+    # Flatpak browsers can't see ~/dotfiles, so the link would be broken inside
+    # the sandbox. Give the app read-only access to this folder only.
+    if [[ "$root" == "$HOME/.var/app/"* ]]; then
+        app=${root#"$HOME/.var/app/"}; app=${app%%/*}
+        flatpak override --user --filesystem="$(dirname "$src")":ro "$app"
+        echo "flatpak: $app can read $(dirname "$src")"
+    fi
 
     # Each [ProfileN] has Path= and IsRelative=; read them in order.
     while IFS='|' read -r path rel; do
