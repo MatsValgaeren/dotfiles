@@ -1,0 +1,19 @@
+# Files stow must not link into ~.
+# This file replaces stow's built-in ignore list, so the defaults are repeated here.
+\.git
+\.gitignore
+\.gitmodules
+\.stow-local-ignore
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Browser prefs: linked into profiles by browser/link-user-js.sh instead
+^/browser
+
+# Setup scripts and package lists: not config, don't link into ~
+^/bootstrap\.sh
+^/packages
+^/scripts
