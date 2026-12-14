@@ -1,11 +1,51 @@
-# General
+# Setup (Rocky 9/10, sway)
 
-Dependencies: git, stow
+New machine or VM:
 
-Window Manager: sway, swaylock, waybar, grim, slurp
+```
+sudo dnf install -y git
+git clone <this repo> ~/dotfiles
+~/dotfiles/bootstrap.sh
+```
 
-1. Clone this repo
-2. `stow -v -t ~ .`
+`bootstrap.sh` is safe to re-run. Run single steps with `./bootstrap.sh <step> ...`:
+
+| Step | Does |
+|---|---|
+| `repos` | EPEL, CRB, COPR atim/lazygit |
+| `packages` | dnf packages from `packages/dnf.txt` and `packages/build-deps.txt` |
+| `flatpaks` | Flathub apps from `packages/flatpaks.txt` |
+| `build` | sway stack from source into /usr/local (`scripts/build-sway-stack.sh`) |
+| `fonts` | Hack Nerd Font (waybar) |
+| `nvim` | Neovim release tarball into ~/.local |
+| `link` | `stow` the configs into ~, Flatpak permissions |
+
+## What's where
+
+- **Install something new:** add it to `packages/dnf.txt` or `packages/flatpaks.txt`.
+- **Sway stack versions** (sway, wlroots, swaylock, waybar, fuzzel, mako, grim, slurp, wl-clipboard):
+  pinned in `scripts/build-sway-stack.sh`. Change a ref and run `./bootstrap.sh build`.
+- **Configs:** sway, waybar, wezterm, nvim, vifm, btop, htop, Gromit-MPX
+  (`.var/app/net.christianbeier.Gromit-MPX/config/gromit-mpx.cfg`).
+- **Settings for one machine only:** `~/.config/sway/local.conf` (gitignored, loaded last).
+
+This repo is public: no tokens, passwords or work-internal paths in it.
+
+## Gromit-MPX (Flatpak)
+
+Runs through Xwayland. Don't give it `GDK_BACKEND=wayland`, or it won't start.
+Hotkeys are in the sway config (Mod4+F9 toggles). Draw a rectangle with Ctrl+Shift+drag.
+Restart Gromit-MPX after changing its config.
+
+## Browser (Firefox / LibreWolf)
+
+Prefs live in `browser/user.js`, shared by Firefox and LibreWolf.
+
+1. Start the browser once so it creates a profile, then close it
+2. `browser/link-user-js.sh` (links `user.js` into every profile; safe to re-run)
+
+To change a pref permanently, edit `browser/user.js` and restart the browser.
+Changes made only in `about:config` are overwritten at the next start.
 
 ## Nvim
 
