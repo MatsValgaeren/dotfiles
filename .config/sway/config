@@ -4,7 +4,11 @@
 #
 # Read `man 5 sway` for a complete reference.
 
-exec_always systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK
+# XDG_CURRENT_DESKTOP must be "sway" so xdg-desktop-portal picks wlr for ScreenCast
+# (see /usr/share/xdg-desktop-portal/sway-portals.conf) — required for OBS capture.
+# sway has no `env` config command; publish it explicitly to the D-Bus activation
+# environment and the systemd user env (sway itself carries WAYLAND_DISPLAY/SWAYSOCK).
+exec_always dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP=sway WAYLAND_DISPLAY SWAYSOCK DISPLAY=:0
 
 ### Variables
 #
