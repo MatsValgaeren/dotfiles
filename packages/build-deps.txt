@@ -1,0 +1,67 @@
+# Build dependencies for scripts/build-sway-stack.sh (dnf, needs EPEL + CRB).
+# Missing packages are skipped; meson names anything still missing when it fails.
+
+# Toolchain
+meson
+ninja-build
+gcc
+gcc-c++
+cmake
+pkgconf-pkg-config
+scdoc
+
+# libinput
+libevdev-devel
+mtdev-devel
+libwacom-devel
+systemd-devel
+
+# wlroots
+wayland-devel
+wayland-protocols-devel
+libxkbcommon-devel
+pixman-devel
+libdrm-devel
+mesa-libEGL-devel
+mesa-libgbm-devel
+mesa-libGL-devel
+libseat-devel
+hwdata-devel
+libinput-devel
+libxcb-devel
+xcb-util-devel
+xcb-util-wm-devel
+xcb-util-renderutil-devel
+xcb-util-image-devel
+xcb-util-keysyms-devel
+xcb-util-cursor-devel
+xorg-x11-server-Xwayland-devel
+
+# sway, swaylock, mako, slurp
+json-c-devel
+pcre2-devel
+cairo-devel
+pango-devel
+gdk-pixbuf2-devel
+pam-devel
+libxcrypt-devel
+
+# Waybar
+gtkmm30-devel
+gtk-layer-shell-devel
+jsoncpp-devel
+spdlog-devel
+fmt-devel
+libsigc++20-devel
+libnl3-devel
+libdbusmenu-gtk3-devel
+pulseaudio-libs-devel
+upower-devel
+playerctl-devel
+
+# fuzzel, grim
+freetype-devel
+fontconfig-devel
+harfbuzz-devel
+libpng-devel
+libjpeg-turbo-devel

@@ -1,0 +1,27 @@
+# Runtime packages for this setup (dnf). One per line; '#' starts a comment.
+# Packages a Rocky version doesn't have are skipped, not fatal.
+
+# Dotfiles
+git
+stow
+curl
+tar
+unzip
+fontconfig
+
+# Desktop around sway (sway itself is built from source: scripts/build-sway-stack.sh)
+flatpak
+xorg-x11-server-Xwayland   # X11 apps on sway: Gromit-MPX, Deadline Monitor
+xdg-user-dirs              # screenshot folder in the sway config
+pulseaudio-utils           # pactl, volume keys
+pavucontrol                # $mod+Shift+a
+brightnessctl              # brightness keys
+
+# Terminal tools
+lazygit                    # COPR atim/lazygit; used by nvim
+ripgrep                    # nvim/telescope
+fd-find                    # nvim/telescope
+btop
+htop
+vifm
+mpv

@@ -1,0 +1,20 @@
+# Flatpak apps from Flathub. One app ID per line; '#' starts a comment.
+
+# Core of the setup
+org.wezfurlong.wezterm             # terminal ($term in sway)
+net.christianbeier.Gromit-MPX      # screen annotation (Mod4+F9)
+md.obsidian.Obsidian               # notes, workspace 4
+
+# Remote
+org.remmina.Remmina
+com.devolutions.remotedesktopmanager
+
+# Media / graphics
+com.obsproject.Studio
+fr.handbrake.ghb
+org.gimp.GIMP
+com.github.PintaProject.Pinta
+
+# File tools
+org.kde.filelight
+org.kde.krename
